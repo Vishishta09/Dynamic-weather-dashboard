@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard 🌤️</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="font-poppins">
+  <div id="background-effects"></div>
+
+  <!-- Header -->
+  <header class="bg-white/10 backdrop-blur-md shadow-lg fixed w-full z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-white">
+        Weather Dashboard <span class="text-yellow-300">🌤️</span>
+      </h1>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <main class="container mx-auto px-4 pt-24 pb-12">
+    
+    <!-- Search Section -->
+    <section class="mb-12">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="relative flex-grow">
+          <input type="text" id="city-input" placeholder="Search for a city..."
+                 class="w-full p-4 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <i data-feather="search" class="absolute right-4 top-4 text-white/70"></i>
+        </div>
+        <button id="search-btn"
+                class="px-6 py-4 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-medium transition">
+          Search
+        </button>
+        <button id="location-btn"
+                class="px-6 py-4 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-medium transition flex items-center gap-2">
+          <i data-feather="map-pin"></i> My Location
+        </button>
+      </div>
+    </section>
+
+    <!-- Current Weather -->
+    <section id="current-weather" class="mb-12 bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-lg">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+        <div>
+          <h2 id="city-name" class="text-3xl font-bold text-white">New York</h2>
+          <p id="city-country" class="text-white/80">United States</p>
+          <p id="current-date" class="text-white/80 mt-1">Monday, June 10, 2024</p>
+          <p id="current-time" class="text-white/80">12:30 PM</p>
+        </div>
+        <div class="flex items-center mt-4 md:mt-0">
+          <button id="temp-toggle" class="px-4 py-2 bg-white/20 rounded-lg text-white font-medium">
+            °C / °F
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="flex items-center gap-6">
+          <div id="weather-icon" class="text-8xl">☀️</div>
+          <div>
+            <p id="current-temp" class="text-6xl font-bold text-white">24°C</p>
+            <p id="weather-desc" class="text-xl text-white/80">Sunny</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-6 md:mt-0">
+          <div class="bg-white/10 p-4 rounded-xl">
+            <div class="flex items-center gap-2 text-white/80">
+              <i data-feather="droplet"></i>
+              <span>Humidity</span>
+            </div>
+            <p id="humidity" class="text-2xl font-bold text-white">65%</p>
+          </div>
+          <div class="bg-white/10 p-4 rounded-xl">
+            <div class="flex items-center gap-2 text-white/80">
+              <i data-feather="wind"></i>
+              <span>Wind</span>
+            </div>
+            <p id="wind-speed" class="text-2xl font-bold text-white">12 km/h</p>
+          </div>
+          <div class="bg-white/10 p-4 rounded-xl">
+            <div class="flex items-center gap-2 text-white/80">
+              <i data-feather="sunrise"></i>
+              <span>Sunrise</span>
+            </div>
+            <p id="sunrise" class="text-2xl font-bold text-white">6:30 AM</p>
+          </div>
+          <div class="bg-white/10 p-4 rounded-xl">
+            <div class="flex items-center gap-2 text-white/80">
+              <i data-feather="sunset"></i>
+              <span>Sunset</span>
+            </div>
+            <p id="sunset" class="text-2xl font-bold text-white">7:45 PM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forecast -->
+    <section id="forecast" class="mb-12">
+      <h2 class="text-2xl font-bold text-white mb-6">5-Day Forecast</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Forecast cards will be inserted here by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map-section" class="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-lg">
+      <h2 class="text-2xl font-bold text-white mb-6">Location Map</h2>
+      <div id="map" class="h-64 w-full rounded-xl"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white/10 backdrop-blur-md py-6">
+    <div class="container mx-auto px-4 text-center text-white/80">
+      <p>© 2025 Weather Dashboard by Weather Team | Powered by OpenWeatherMap</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    feather.replace();
+  </script>
+</body>
+</html>
